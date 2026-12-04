@@ -1,0 +1,44 @@
+<%@page import="model.Usuario, util.Formato"%>
+<%
+    // Cabecalho e menu lateral de todas as telas internas.
+    // A pagina que inclui este arquivo define antes as variaveis "titulo" e "ativo".
+    Usuario usuarioLogado = (Usuario) session.getAttribute("usuario");
+    if (usuarioLogado == null) {
+        response.sendRedirect("index.html");
+        return;
+    }
+%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><%=Formato.escapar(titulo)%> | Reabilita</title>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/app.js" defer></script>
+    </head>
+    <body>
+        <div class="app">
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <header class="barra-topo">
+                <label for="menu-toggle" class="botao-menu" aria-label="Abrir ou fechar o menu">&#9776;</label>
+                <span class="marca">Reabilita</span>
+            </header>
+
+            <nav class="menu-lateral" aria-label="Menu principal">
+                <p class="marca marca-menu">Reabilita</p>
+                <a href="controle_usuario?op=INICIO"<%= "inicio".equals(ativo) ? " class=\"ativo\"" : "" %>>Início</a>
+                <a href="controle_paciente?op=CONSULTAR+TODOS"<%= "pacientes".equals(ativo) ? " class=\"ativo\"" : "" %>>Pacientes</a>
+                <a href="controle_relatorio"<%= "relatorio".equals(ativo) ? " class=\"ativo\"" : "" %>>Relatório</a>
+                <a href="controle_usuario?op=CONTA"<%= "conta".equals(ativo) ? " class=\"ativo\"" : "" %>>Minha conta</a>
+                <div class="menu-rodape">
+                    <span class="menu-usuario"><%=Formato.escapar(usuarioLogado.getUserLogin())%></span>
+                    <form method="post" action="controle_usuario">
+                        <input type="hidden" name="op" value="SAIR">
+                        <button type="submit" class="botao-sair">Sair</button>
+                    </form>
+                </div>
+            </nav>
+
+            <main class="conteudo">
